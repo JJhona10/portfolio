@@ -1,6 +1,6 @@
 # Site estático: não precisa de build, o Netlify publica os arquivos como estão.
 [build]
-  publish = "."
+  publish = "dist"
   command = "echo 'site estatico, sem build'"
 
 [[headers]]
