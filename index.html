@@ -1,53 +1,227 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jhonatan Felipe - Links</title>
-    
-    <!-- Preconnect for performance -->
-    <link rel="preconnect" href="https://github.com" />
-    <link rel="preconnect" href="https://raw.githubusercontent.com" />
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jhonatan Felipe - Links</title>
+<meta name="description" content="Jhonatan Felipe: sites, landing pages, links na bio, design e edição de vídeo.">
+<meta name="theme-color" content="#ffe3dd">
+<meta property="og:title" content="Jhonatan Felipe - Portfólio">
+<meta property="og:description" content="Sites, landing pages, links na bio, design e edição de vídeo.">
+<meta property="og:image" content="assets/foto.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://img.youtube.com">
+<link rel="preconnect" href="https://i.ytimg.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/foto.webp">
+<link rel="preload" as="image" href="assets/texto.webp">
+<style>
+/* VOICE: portfólio pessoal, direto, com cara de app
+   IDEA: um baralho — cada trabalho é uma carta que desliza por cima da anterior
+   PICTURE: a própria pilha de cartas (sites, artes, vídeos)
+   COLOUR and TYPE: rosa claro #ffe3dd + azul-marinho da marca; DM Sans
+   LAYOUT: coluna única de app, barra fixa com Voltar nas abas */
+:root{--bg:#ffe3dd;--bg2:#ffd3c9;--navy:#00335a;--ink:#001c34;--sky:#8fc3ea;--top:calc(env(safe-area-inset-top) + 64px)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 60% at 50% 0%,#fff1ed 0%,var(--bg) 55%,var(--bg2) 100%) fixed;color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.view{display:none;flex-direction:column;align-items:center;margin:0 auto}
+.view.on{display:flex;animation:entra .35s cubic-bezier(.2,.7,.2,1)}
+.view.on.volta{animation-name:entraEsq}
+@keyframes entra{from{opacity:0;transform:translateX(28px)}}
+@keyframes entraEsq{from{opacity:0;transform:translateX(-28px)}}
 
-    <!-- Preload Critical Assets - Global & Home -->
-    <link rel="preload" as="image" href="https://github.com/JJhona10/imagens-bolt/blob/main/bg.png?raw=true" />
-    <link rel="preload" as="image" href="https://github.com/JJhona10/imagens-bolt/blob/main/texto.png?raw=true" />
-    <link rel="preload" as="image" href="https://github.com/JJhona10/imagens-bolt/blob/main/botao%20whats.png?raw=true" />
-    <link rel="preload" as="image" href="https://github.com/JJhona10/portifolio-midias/blob/main/botao%20voltar.png?raw=true" />
+/* ---------- HOME ---------- */
+#home{max-width:480px;gap:18px;padding:calc(env(safe-area-inset-top) + 40px) 20px 40px}
+#home>*{animation:sobe .6s cubic-bezier(.2,.7,.2,1) both}
+#home>*:nth-child(2){animation-delay:.05s}#home>*:nth-child(3){animation-delay:.1s}#home>*:nth-child(4){animation-delay:.15s}#home>*:nth-child(5){animation-delay:.2s}#home>*:nth-child(6){animation-delay:.25s}#home>*:nth-child(7){animation-delay:.3s}#home>*:nth-child(8){animation-delay:.35s}
+@keyframes sobe{from{opacity:0;transform:translateY(16px)}}
+.foto{width:100%;filter:drop-shadow(0 18px 24px rgba(0,28,52,.22))}
+.texto{width:85%;margin-bottom:6px}
+.btn{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;transition:transform .18s ease,filter .18s ease}
+.btn:hover{transform:translateY(-2px);filter:drop-shadow(0 10px 16px rgba(0,28,52,.18))}.btn:active{transform:scale(.97)}
+.rod{margin-top:14px;font-size:13px;color:#5a6b7b;text-align:center}
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-      body {
-        margin: 0;
-        padding: 0;
-        overflow-x: hidden;
-        background-color: #000;
-      }
-      html {
-        scroll-behavior: smooth;
-      }
-      img {
-        display: block;
-        max-width: 100%;
-      }
-    </style>
-    <script type="importmap">
+/* ---------- BARRA FIXA DAS ABAS ---------- */
+.barra{position:sticky;top:0;z-index:20;width:100%;display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;background:rgba(255,227,221,.72);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid rgba(0,51,90,.08)}
+.voltar{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 8px;border-radius:14px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.04em;box-shadow:0 6px 14px rgba(0,51,90,.25);transition:transform .15s}
+.voltar:active{transform:scale(.95)}
+.voltar i{width:28px;height:28px;border-radius:8px;background:#fff;display:grid;place-items:center}
+.voltar i::before{content:"";width:8px;height:8px;border-left:3px solid var(--navy);border-bottom:3px solid var(--navy);transform:translateX(2px) rotate(45deg)}
+.barra b{font-size:18px;color:var(--ink);flex:1;text-align:center;margin-right:56px}
+.sub{width:100%;max-width:720px}
+.cab{padding:28px 20px 8px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.cab img{width:62%;max-width:380px}.cab img.wide{width:80%;max-width:470px}
+.dica{font-size:13px;color:#6b7a88}
+
+/* ---------- PILHA (cartas que sobrepõem) ---------- */
+.pilha{width:100%;padding:16px 20px 0;display:flex;flex-direction:column;align-items:center}
+.grupo{width:100%;display:flex;flex-direction:column;align-items:center;margin-bottom:28px}
+.carta{width:100%;max-width:400px;margin-bottom:28px;transform-origin:50% 0}
+.carta:last-child{margin-bottom:0}
+.grupo.empilha .carta{position:sticky;will-change:transform,filter}
+.grupo.empilha .carta:last-child{margin-bottom:0}
+.thumb{opacity:0;transition:opacity .35s ease}.thumb.ok{opacity:1}
+
+/* cards de site */
+.site{display:block;text-decoration:none;background:var(--navy);border-radius:24px;padding:18px 18px 20px;color:#fff;box-shadow:0 -6px 24px rgba(0,28,52,.10),0 18px 40px rgba(0,28,52,.28)}
+.tela{display:block;border-radius:14px;overflow:hidden;background:#0b2a45;aspect-ratio:600/660;max-height:calc(100vh - var(--top) - 170px);width:100%}
+.tela img{width:100%;height:100%;object-fit:cover;object-position:top}
+.info{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:14px 4px 0}
+.info span{display:block}
+.tipo{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--sky)}
+.nome{font-size:22px;font-weight:700;line-height:1.15;margin-top:2px}
+.desc{font-size:14px;color:#d5e3ef;margin-top:2px}
+.ver{flex:none;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--navy);display:grid!important;place-items:center;font-size:20px;font-weight:700}
+
+/* artes */
+.arte{display:block;padding:0;border:0;border-radius:18px;overflow:hidden;background:#0b1b2b;cursor:zoom-in;box-shadow:0 -6px 24px rgba(0,28,52,.10),0 18px 40px rgba(0,28,52,.25);width:100%}
+.arte img{width:100%;max-height:calc(100vh - var(--top) - 60px);object-fit:contain}
+
+/* vídeos */
+.vid{position:relative;display:block;margin:0 auto;width:100%;border:0;padding:0;border-radius:20px;overflow:hidden;background:#002a4d;box-shadow:0 -6px 24px rgba(0,28,52,.10),0 18px 40px rgba(0,28,52,.28);cursor:pointer}
+.vid.short{aspect-ratio:9/16;max-width:min(100%,calc((100vh - var(--top) - 50px)*9/16))}.vid.wide{aspect-ratio:16/9}
+.vid img{width:100%;height:100%;object-fit:cover}
+.vid .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.35))}
+.vid .play i{width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;border:1px solid rgba(255,255,255,.35)}
+.vid .play i::after{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.vid .etq{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:700;padding:5px 10px;border-radius:99px;letter-spacing:.06em}
+.vid iframe{width:100%;height:100%;border:0;display:block}
+
+.rodape{width:100%;max-width:400px;padding:12px 20px calc(env(safe-area-inset-bottom) + 36px)}
+.rodape p{text-align:center;font-weight:600;margin:0 0 12px}
+
+:focus-visible{outline:3px solid #005288;outline-offset:3px}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(0,10,20,.94);display:none;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+#lb.on{display:flex}#lb img{max-height:100%;object-fit:contain;border-radius:8px}
+#lb button{position:absolute;top:calc(env(safe-area-inset-top) + 12px);right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.view.on,#home>*{animation:none}.carta{transform:none!important;filter:none!important}}
+</style>
+</head>
+<body>
+
+<main id="home" class="view on">
+  <img class="foto" src="assets/foto.webp" width="788" height="356" alt="Jhonatan Felipe - Portfólio" fetchpriority="high">
+  <img class="texto" src="assets/texto.webp" width="569" height="111" alt="Jhonatan Felipe. Conheça um pouco do meu trabalho!" fetchpriority="high">
+  <a class="btn" href="https://wa.me/5544997180807" target="_blank" rel="noopener"><img src="assets/btn-whats.webp" width="793" height="150" alt="Fale comigo no WhatsApp"></a>
+  <a class="btn" href="#sites"><img src="assets/btn-sites.webp" width="788" height="315" alt="Sites e landing pages: veja alguns trabalhos"></a>
+  <a class="btn" href="#photoshop"><img src="assets/btn-ps.webp" width="788" height="315" alt="Photoshop: veja alguns trabalhos"></a>
+  <a class="btn" href="#after-effects"><img src="assets/btn-ae.webp" width="788" height="315" alt="After Effects: veja alguns trabalhos"></a>
+  <a class="btn" href="#premiere"><img src="assets/btn-pr.webp" width="788" height="315" alt="Premiere: veja alguns trabalhos"></a>
+  <p class="rod">Jhonatan Felipe · Toledo/PR</p>
+</main>
+
+<section id="sites" class="view sub" data-titulo="Sites">
+  <div class="cab"><img class="wide" src="assets/h-sites.webp" width="596" height="107" alt="Sites. Landing pages, links na bio e páginas de vendas."></div>
+  <div class="pilha" id="siteList"></div>
+</section>
+
+<section id="photoshop" class="view sub" data-titulo="Photoshop">
+  <div class="cab"><img src="assets/h-ps.webp" width="373" height="110" alt="Photoshop. Artes e criações."><span class="dica">Toque na arte para ampliar</span></div>
+  <div class="pilha" id="psList"></div>
+</section>
+
+<section id="after-effects" class="view sub" data-titulo="After Effects">
+  <div class="cab"><img src="assets/h-ae.webp" width="449" height="110" alt="After Effects"></div>
+  <div class="pilha" id="aeList"></div>
+</section>
+
+<section id="premiere" class="view sub" data-titulo="Premiere">
+  <div class="cab"><img src="assets/h-pr.webp" width="314" height="111" alt="Premiere"></div>
+  <div class="pilha" id="prList"></div>
+</section>
+
+<template id="tBarra"><nav class="barra"><a class="voltar" href="#" data-voltar><i></i>VOLTAR</a><b></b></nav></template>
+<template id="tRodape"><div class="rodape"><p>Gostou? Vamos fazer o seu.</p><a class="btn" href="https://wa.me/5544997180807" target="_blank" rel="noopener"><img src="assets/btn-whats.webp" width="793" height="150" alt="Fale comigo no WhatsApp" loading="lazy"></a></div></template>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Arte ampliada"><button aria-label="Fechar">×</button><img alt=""></div>
+
+<script>
 {
-  "imports": {
-    "react": "https://esm.sh/react@19.0.0",
-    "react-dom": "https://esm.sh/react-dom@19.0.0",
-    "react-dom/client": "https://esm.sh/react-dom@19.0.0/client?external=react",
-    "react/": "https://esm.sh/react@^19.2.4/",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.4/"
-  }
+// ===== Conteúdo: edite aqui =====
+const SITES=[
+  {img:'assets/sites/clinictv.webp',url:'https://clinictvdigital.online/',tipo:'Site institucional',nome:'Clinic TV Digital',desc:'TV corporativa para clínicas'},
+  {img:'assets/sites/dooh.webp',url:'https://doohmidia.netlify.app/',tipo:'Site institucional',nome:'DOOH Mídia',desc:'Telas digitais em Toledo'},
+  {img:'assets/sites/jp-devocional.webp',url:'https://devocional.juniorpoyer.site/',tipo:'Página de vendas',nome:'Junior Poyer',desc:'Devocional Vivendo Acima da Média'},
+  {img:'assets/sites/jp-links.webp',url:'https://links.juniorpoyer.site/',tipo:'Link na bio',nome:'Junior Poyer',desc:'Agenda e materiais digitais'},
+  {img:'assets/sites/mi-links.webp',url:'https://atendimento.miterapiando.online/',tipo:'Link na bio',nome:'Michele Eduarda',desc:'Consultas e guias digitais'},
+  {img:'assets/sites/mi-ebook.webp',url:'https://ebook-inteligencia-emocional.miterapiando.online/',tipo:'Página de vendas',nome:'Michele Eduarda',desc:'Ebook Inteligência Emocional'}
+];
+const PS=[[820,312],[1920,720],[1200,675],[1080,1920],[1080,1920],[1080,1920],[2400,480],[2400,800]].map((s,i)=>({src:'assets/ps/'+i+'.webp',w:s[0],h:s[1]}));
+const AE=[['yyA9q5dQTr4','wide'],['a386sW80nZE','short'],['KyIYoJAZT-c','short'],['SwmGch3OQQg','short'],['bAS2QCXWklg','short'],['zpt1g59mB7Y','short'],['Z0GNQXbsZCA','short'],['JJOFBOafp5E','short']];
+const PR=[['7C60vdLZq6g','short'],['0D6y_EGcRJ8','short'],['O6O5ZYL17xQ','short'],['wS4hLYog1PY','short'],['LulxhovtIjo','short'],['3rlm3L_UyaM','short'],['p4bkebBysMc','short'],['U5olxHVEY2U','short'],['47i5zydCU1c','short'],['Qi5chBuVzrU','short'],['9va14gsWqeo','wide'],['P7M918mtRdg','wide']];
+// Grupos: só empilham itens do mesmo formato. [inicio, fim, empilha?]
+const GRUPOS={sites:[[0,6,true]],ps:[[0,3,true],[3,6,true],[6,8,false]],ae:[[0,1,false],[1,8,true]],pr:[[0,10,true],[10,12,false]]};
+// =================================
+
+const $=id=>document.getElementById(id);
+const monta=(itens,grupos,html)=>grupos.map(([a,b,emp])=>`<div class="grupo${emp?' empilha':''}">`+itens.slice(a,b).map((it,k)=>`<div class="carta"${emp?` style="top:calc(var(--top) + ${Math.min(k,6)*8}px)"`:''}>${html(it,a+k)}</div>`).join('')+'</div>').join('');
+const ld=`onload="this.classList.add('ok')"`;
+$('siteList').innerHTML=monta(SITES,GRUPOS.sites,(s,i)=>`<a class="site" href="${s.url}" target="_blank" rel="noopener"><span class="tela"><img class="thumb" fetchpriority="low" decoding="async" ${ld} src="${s.img}" width="600" height="870" alt="${s.tipo} de ${s.nome}"></span><span class="info"><span><span class="tipo">${s.tipo}</span><span class="nome">${s.nome}</span><span class="desc">${s.desc}</span></span><span class="ver" aria-hidden="true">↗</span></span></a>`);
+$('psList').innerHTML=monta(PS,GRUPOS.ps,(p,i)=>`<button class="arte" data-src="${p.src}" aria-label="Ampliar arte ${i+1}"><img class="thumb" fetchpriority="low" decoding="async" ${ld} src="${p.src}" width="${p.w}" height="${p.h}" alt="Arte ${i+1}"></button>`);
+const yt=id=>`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const capa=(id,t)=>`<img class="thumb" fetchpriority="low" decoding="async" ${ld} src="${yt(id)}" alt="" onerror="this.remove()"><span class="play"><i></i></span><span class="etq">${t==='short'?'SHORTS':'VÍDEO'}</span>`;
+const vid=([id,t],i)=>`<button class="vid ${t}" data-id="${id}" data-t="${t}" aria-label="Assistir vídeo ${i+1}">${capa(id,t)}</button>`;
+$('aeList').innerHTML=monta(AE,GRUPOS.ae,vid);$('prList').innerHTML=monta(PR,GRUPOS.pr,vid);
+// imagens já cacheadas não disparam onload depois: marca como prontas
+document.querySelectorAll('img.thumb').forEach(im=>{if(im.complete&&im.naturalWidth)im.classList.add('ok')});
+
+// barra fixa com Voltar + rodapé em cada aba
+document.querySelectorAll('.sub').forEach(s=>{
+  const b=$('tBarra').content.cloneNode(true);b.querySelector('b').textContent=s.dataset.titulo;s.prepend(b);
+  s.append($('tRodape').content.cloneNode(true));
+});
+
+// navegação por # (o voltar do celular também funciona)
+const views=['home','sites','photoshop','after-effects','premiere'];
+let atual='home';
+function show(){
+  const h=location.hash.slice(1);const v=views.includes(h)?h:'home';
+  if(v===atual)return;
+  $(v).classList.toggle('volta',v==='home');
+  views.forEach(x=>$(x).classList.toggle('on',x===v));
+  atual=v;window.scrollTo(0,0);parar();empilha();
+}
+addEventListener('hashchange',show);show();
+function parar(){document.querySelectorAll('.vid iframe').forEach(f=>{const b=f.parentElement;b.innerHTML=capa(b.dataset.id,b.dataset.t)})}
+
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-voltar]')){e.preventDefault();location.hash='';return}
+  const a=e.target.closest('.arte');
+  if(a){$('lb').querySelector('img').src=a.dataset.src;$('lb').classList.add('on');return}
+  const vd=e.target.closest('.vid');
+  if(vd&&!vd.querySelector('iframe')){parar();vd.innerHTML=`<iframe src="https://www.youtube.com/embed/${vd.dataset.id}?autoplay=1&playsinline=1" title="Vídeo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;return}
+  if(e.target.closest('#lb'))$('lb').classList.remove('on');
+});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if($('lb').classList.contains('on'))$('lb').classList.remove('on');else if(atual!=='home')location.hash=''}});
+
+// arrastar para a direita = voltar
+let x0=0,y0=0,t0=0;
+addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY;t0=Date.now()},{passive:true});
+addEventListener('touchend',e=>{
+  if(atual==='home'||$('lb').classList.contains('on'))return;
+  const t=e.changedTouches[0],dx=t.clientX-x0,dy=Math.abs(t.clientY-y0);
+  if(dx>80&&dy<70&&Date.now()-t0<700)location.hash='';
+},{passive:true});
+
+// efeito de pilha: a carta de baixo encolhe e escurece quando a próxima passa por cima
+function empilha(){
+  if(atual==='home'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  $(atual).querySelectorAll('.grupo.empilha').forEach(g=>{
+  const cs=[...g.children];
+  cs.forEach((c,i)=>{
+    const n=cs[i+1];if(!n){c.style.transform='';c.style.filter='';return}
+    const r=c.getBoundingClientRect(),rn=n.getBoundingClientRect();
+    const h=c.offsetHeight,p=Math.max(0,Math.min(1,(r.top+h-rn.top)/Math.max(1,h)));
+    c.style.transform=p?`scale(${1-p*.08})`:'';c.style.filter=p?`brightness(${1-p*.35})`:'';
+  });
+  });
+}
+let pend=false;addEventListener('scroll',()=>{if(!pend){pend=true;requestAnimationFrame(()=>{pend=false;empilha()})}},{passive:true});
+addEventListener('resize',empilha);
 }
 </script>
-    <script type="module" src="./index.tsx"></script>
-  <link rel="stylesheet" href="/index.css">
-</head>
-  <body>
-    <div id="root"></div>
-  <script type="module" src="/index.tsx"></script>
 </body>
 </html>

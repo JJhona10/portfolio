@@ -1,0 +1,9 @@
+# Site estático: não precisa de build, o Netlify publica os arquivos como estão.
+[build]
+  publish = "."
+  command = "echo 'site estatico, sem build'"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
